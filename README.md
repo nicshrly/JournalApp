@@ -2,9 +2,9 @@
 
 A full-stack journaling app for writing, browsing, editing, and deleting daily entries with a title, mood, and body. Built to practice the full request cycle: React UI → Express REST API → MongoDB.
 
-**Live demo:** [link coming soon...]
-
-![Screenshot of the app](coming soon...)
+![journal-create-ss](src\assets\journal-create.png)
+![journal-saved-ss](src\assets\journal-saved.png)
+![journal-delete-ss](src\assets\journal-delete.png)
 
 ## Features
 
@@ -112,7 +112,6 @@ vite.config.js           # Vite configuration
 
 ## Future Improvements
 
-- UI styling
 - Entry archive
 - Search and filter by title, mood, or date
 - Pagination for large entries and entry lists
