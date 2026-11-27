@@ -1,15 +1,37 @@
 import { useState } from 'react';
 import './NewEntry.css';
 import { moods } from './moods';
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 const NewEntry = ({ onEntryAdded }) => {
-  const date = new Date().toDateString();
+  const date = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
 
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [mood, setMood] = useState('');
 
   const isBodyEmpty = body.trim() === '';
+
+  const moodItems = [
+    { value: "none", label: "No Mood" },
+    ...moods.map((m) => ({ value: m, label: m })),
+  ];
 
   const handleSubmit = async(e) => {
     e.preventDefault();
@@ -48,36 +70,44 @@ const NewEntry = ({ onEntryAdded }) => {
   };
 
   return (
-    <form className='entry-container' onSubmit={handleSubmit}>
-      <input
-        className='title'
+    <form className="entry-container flex h-full flex-col px-8 py-6" onSubmit={handleSubmit}>
+      <Input
+        className='title h-auto py-2 text-3xl font-bold md:text-4xl border-b-0 focus-visible:border-b-0'
+        variant='editorial'
         type='text'
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder='Untitled'
       />
 
-      <p className='date'>{date}</p>
-
-      <select 
-        className='mood'
-        value={mood}
-        onChange={(e) => setMood(e.target.value)}
+      <Select
+        items={moodItems}
+        value={mood || "none"}
+        onValueChange={(v) => setMood(!v || v === "none" ? "" : v)}
       >
-        <option value=''>No Mood</option>
-        {moods.map((m) => (
-          <option key={m} value={m}>{m}</option>
-        ))}
-      </select>
+        <SelectTrigger variant="classified" className="mood ml-2.5 text-base w-28">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {moodItems.map((m) => (
+            <SelectItem key={m.value} value={m.value}>
+              {m.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
-      <textarea 
-        className='body'
+      <Separator variant="ornamental" className='my-4'/>
+
+      <Textarea
+        className="body flex-1 border-b-0 mt-4"
+        variant="letter"
         value={body}
         onChange={(e) => setBody(e.target.value)}
         placeholder="What's on your mind?"
       />
 
-      <button className='submit' disabled={isBodyEmpty}>Save</button>
+      <Button variant='secondary' className='submit m-4 w-28' disabled={isBodyEmpty} onClick={handleSubmit}>Save</Button>
     </form>
   )
 };
