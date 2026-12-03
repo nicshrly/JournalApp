@@ -2,9 +2,9 @@
 
 A full-stack journaling app for writing, browsing, editing, and deleting daily entries with a title, mood, and body. Built to practice the full request cycle: React UI → Express REST API → MongoDB.
 
-![journal-create-ss](src\assets\journal-create.png)
-![journal-saved-ss](src\assets\journal-saved.png)
-![journal-delete-ss](src\assets\journal-delete.png)
+![journal-create-ss](src/assets/journal-create.png)
+![journal-saved-ss](src/assets/journal-saved.png)
+![journal-delete-ss](src/assets/journal-delete.png)
 
 ## Features
 
